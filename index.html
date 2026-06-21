@@ -1,0 +1,2482 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网络安全资源导航</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-body: #f1f5f9;
+            --bg-sidebar: #ffffff;
+            --bg-main: #f8fafc;
+            --bg-card: #ffffff;
+            --bg-card-hover: #f1f5f9;
+            --bg-active: #eff6ff;
+            --border-color: #e2e8f0;
+            --border-sidebar: #f1f5f9;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --text-muted: #94a3b8;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --accent-light: #dbeafe;
+            --accent-glow: rgba(59, 130, 246, 0.12);
+            --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -1px rgba(0,0,0,0.04);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -2px rgba(0,0,0,0.04);
+            --radius: 10px;
+            --radius-sm: 6px;
+            --sidebar-width: 260px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-body);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .app {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--bg-sidebar);
+            border-right: 1px solid var(--border-sidebar);
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border-sidebar);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #ef4444, #f97316);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .sidebar-search {
+            padding: 12px 16px;
+            border-bottom: 1px solid var(--border-sidebar);
+        }
+
+        .sidebar-search input {
+            width: 100%;
+            padding: 8px 12px 8px 36px;
+            background: var(--bg-main);
+            border: 1px solid var(--border-color);
+            border-radius: 100px;
+            color: var(--text-primary);
+            font-size: 0.85rem;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .sidebar-search input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        .sidebar-search input::placeholder { color: var(--text-muted); }
+
+        .search-wrap {
+            position: relative;
+        }
+
+        .search-wrap::before {
+            content: '🔍';
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.8rem;
+            opacity: 0.5;
+        }
+
+        .sidebar-nav {
+            flex: 1;
+            overflow-y: auto;
+            padding: 8px 0;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            margin: 2px 12px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            border: none;
+            background: none;
+            width: calc(100% - 24px);
+            text-align: left;
+        }
+
+        .nav-item:hover {
+            background: var(--bg-main);
+            color: var(--text-primary);
+        }
+
+        .nav-item.active {
+            background: var(--bg-active);
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .nav-icon {
+            width: 22px;
+            text-align: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .nav-text {
+            flex: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .nav-count {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            background: var(--bg-main);
+            padding: 2px 8px;
+            border-radius: 100px;
+            flex-shrink: 0;
+        }
+
+        .nav-item.active .nav-count {
+            background: var(--accent-light);
+            color: var(--accent);
+        }
+
+        .sidebar-footer {
+            padding: 16px 20px;
+            border-top: 1px solid var(--border-sidebar);
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        .main {
+            margin-left: var(--sidebar-width);
+            flex: 1;
+            min-height: 100vh;
+        }
+
+        .main-header {
+            background: var(--bg-sidebar);
+            border-bottom: 1px solid var(--border-color);
+            padding: 20px 32px;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .main-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .main-title-icon {
+            margin-right: 8px;
+        }
+
+        .main-stats {
+            display: flex;
+            gap: 20px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .main-stats span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .main-content {
+            padding: 24px 32px 60px;
+            max-width: 1200px;
+        }
+
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 12px;
+        }
+
+        .link-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 14px 16px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.2s ease;
+        }
+
+        .link-card:hover {
+            background: var(--bg-card-hover);
+            border-color: var(--accent);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-1px);
+        }
+
+        .link-favicon {
+            width: 32px;
+            height: 32px;
+            border-radius: 6px;
+            flex-shrink: 0;
+            margin-top: 2px;
+            background: var(--bg-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .link-favicon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .link-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .link-title {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 2px;
+        }
+
+        .link-url {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-family: 'JetBrains Mono', monospace;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .link-arrow {
+            color: var(--text-muted);
+            opacity: 0;
+            transition: all 0.2s;
+            flex-shrink: 0;
+            font-size: 0.9rem;
+        }
+
+        .link-card:hover .link-arrow {
+            opacity: 1;
+            color: var(--accent);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+            color: var(--text-muted);
+        }
+
+        .empty-state-icon {
+            font-size: 3rem;
+            margin-bottom: 16px;
+            opacity: 0.4;
+        }
+
+        .search-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: var(--sidebar-width);
+            right: 0;
+            bottom: 0;
+            background: var(--bg-body);
+            z-index: 90;
+            overflow-y: auto;
+        }
+
+        .search-overlay.active { display: block; }
+
+        .search-header {
+            background: var(--bg-sidebar);
+            border-bottom: 1px solid var(--border-color);
+            padding: 20px 32px;
+            position: sticky;
+            top: 0;
+            z-index: 51;
+        }
+
+        .search-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .search-content {
+            padding: 24px 32px;
+            max-width: 1200px;
+        }
+
+        .search-highlight {
+            background: rgba(59, 130, 246, 0.15);
+            color: var(--accent);
+            padding: 0 3px;
+            border-radius: 3px;
+            font-weight: 600;
+        }
+
+        .sub-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .sub-tag {
+            padding: 6px 14px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 100px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .sub-tag:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .sub-tag.active {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-in { animation: fadeIn 0.35s ease forwards; }
+
+        @media (max-width: 768px) {
+            .sidebar { transform: translateX(-100%); transition: transform 0.3s; }
+            .sidebar.open { transform: translateX(0); }
+            .main { margin-left: 0; }
+            .search-overlay { left: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="#" class="logo" onclick="showAll(); return false;">
+                    <div class="logo-icon">🛡️</div>
+                    <span>网络安全资源</span>
+                </a>
+            </div>
+            <div class="sidebar-search">
+                <div class="search-wrap">
+                    <input type="text" id="searchInput" placeholder="搜索资源..." oninput="handleSearch(this.value)">
+                </div>
+            </div>
+            <nav class="sidebar-nav" id="sidebarNav"></nav>
+            <div class="sidebar-footer">
+                <span id="footerStats">加载中...</span>
+            </div>
+        </aside>
+
+        <main class="main">
+            <div class="main-header">
+                <div class="main-title" id="mainTitle">
+                    <span class="main-title-icon">📚</span>全部资源
+                </div>
+                <div class="main-stats">
+                    <span>📁 <span id="folderCount">0</span> 分类</span>
+                    <span>🔗 <span id="linkCount">0</span> 资源</span>
+                </div>
+            </div>
+            <div class="main-content" id="mainContent"></div>
+        </main>
+
+        <div class="search-overlay" id="searchOverlay">
+            <div class="search-header">
+                <div class="search-title">🔍 搜索结果</div>
+            </div>
+            <div class="search-content">
+                <div class="links-grid" id="searchGrid"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const bookmarkData = [
+  {
+    "name": "🎯 CTF平台",
+    "type": "folder",
+    "items": [
+      {
+        "title": "CTFShow",
+        "url": "https://ctf.show/",
+        "type": "link"
+      },
+      {
+        "title": "BUUCTF",
+        "url": "https://buuoj.cn/",
+        "type": "link"
+      },
+      {
+        "title": "玄机",
+        "url": "https://xj.edisec.net/",
+        "type": "link"
+      },
+      {
+        "title": "攻防世界",
+        "url": "https://adworld.xctf.org.cn/home",
+        "type": "link"
+      },
+      {
+        "title": "PolarCTF",
+        "url": "https://www.polarctf.com/#/",
+        "type": "link"
+      },
+      {
+        "title": "CTFPlus",
+        "url": "https://www.ctfplus.cn/square",
+        "type": "link"
+      },
+      {
+        "title": "CTFHub",
+        "url": "https://www.ctfhub.com/#/index",
+        "type": "link"
+      },
+      {
+        "title": "NSSCTF",
+        "url": "https://www.nssctf.cn/",
+        "type": "link"
+      },
+      {
+        "title": "青少年CTF",
+        "url": "https://www.qsnctf.com/",
+        "type": "link"
+      },
+      {
+        "title": "看雪CTF",
+        "url": "https://www.kanxue.com/",
+        "type": "link"
+      },
+      {
+        "title": "AWD训练",
+        "url": "https://arena.nssctf.cn/problem",
+        "type": "link"
+      },
+      {
+        "title": "好靶场",
+        "url": "http://www.loveli.com.cn/learn",
+        "type": "link"
+      },
+      {
+        "title": "无镜",
+        "url": "https://bdziyi.com/",
+        "type": "link"
+      },
+      {
+        "title": "HGAME",
+        "url": "https://hgame.vidar.club/games/",
+        "type": "link"
+      },
+      {
+        "title": "BugKu",
+        "url": "https://ctf.bugku.com/",
+        "type": "link"
+      },
+      {
+        "title": "PicoCTF",
+        "url": "https://picoctf.org/",
+        "type": "link"
+      },
+      {
+        "title": "Hack The Box",
+        "url": "https://www.hackthebox.com/",
+        "type": "link"
+      },
+      {
+        "title": "TryHackMe",
+        "url": "https://tryhackme.com/",
+        "type": "link"
+      },
+      {
+        "title": "VulnHub",
+        "url": "https://www.vulnhub.com/",
+        "type": "link"
+      },
+      {
+        "title": "PortSwigger Academy",
+        "url": "https://portswigger.net/web-security",
+        "type": "link"
+      }
+    ]
+  },
+  {
+    "name": "🔧 CTF在线工具",
+    "type": "folder",
+    "items": [
+      {
+        "title": "quipqiup词频分析",
+        "url": "https://quipqiup.com/",
+        "type": "link"
+      },
+      {
+        "title": "BugKu工具",
+        "url": "https://ctf.bugku.com/tools",
+        "type": "link"
+      },
+      {
+        "title": "SSLEYe",
+        "url": "https://ctf.ssleye.com/",
+        "type": "link"
+      },
+      {
+        "title": "W3Cschool编码",
+        "url": "https://www.w3cschool.cn/tools/index?name=decode_encode_tool",
+        "type": "link"
+      },
+      {
+        "title": "SOMD5",
+        "url": "https://www.somd5.com/",
+        "type": "link"
+      },
+      {
+        "title": "33tool MD5",
+        "url": "https://33tool.com/cracker_md5/",
+        "type": "link"
+      },
+      {
+        "title": "CMD5",
+        "url": "https://www.cmd5.com/",
+        "type": "link"
+      },
+      {
+        "title": "SM4加密",
+        "url": "https://lzltool.cn/SM4",
+        "type": "link"
+      },
+      {
+        "title": "在线工具导航",
+        "url": "https://www.qqxiuzi.cn/daohang.htm",
+        "type": "link"
+      },
+      {
+        "title": "Python反编译",
+        "url": "https://tool.lu/pyc/",
+        "type": "link"
+      },
+      {
+        "title": "BCHRT进制转换",
+        "url": "https://www.bchrt.com/tools/ascii-converter/",
+        "type": "link"
+      },
+      {
+        "title": "MagicTool二进制",
+        "url": "https://magictool.ai/tool/binary-to-text/zh/",
+        "type": "link"
+      },
+      {
+        "title": "DNSLog",
+        "url": "http://www.dnslog.cn/",
+        "type": "link"
+      },
+      {
+        "title": "JWT.io",
+        "url": "https://jwt.io/",
+        "type": "link"
+      },
+      {
+        "title": "BeJSON摩斯",
+        "url": "https://www.bejson.com/enc/morse/",
+        "type": "link"
+      },
+      {
+        "title": "CyberChef",
+        "url": "https://cyberchef.org/",
+        "type": "link"
+      },
+      {
+        "title": "SageMath",
+        "url": "https://sagecell.sagemath.org/",
+        "type": "link"
+      }
+    ]
+  },
+  {
+    "name": "🛠️ 综合在线工具",
+    "type": "folder",
+    "items": [
+      {
+        "title": "Layui文档",
+        "url": "https://www.layui1.com/index.html",
+        "type": "link"
+      },
+      {
+        "title": "在线工具箱",
+        "url": "https://tool.lu/",
+        "type": "link"
+      },
+      {
+        "title": "BeJSON",
+        "url": "https://www.bejson.com/",
+        "type": "link"
+      },
+      {
+        "title": "QR Code教程",
+        "url": "https://www.thonky.com/qr-code-tutorial/",
+        "type": "link"
+      },
+      {
+        "title": "FilePizza传输",
+        "url": "https://file.pizza/",
+        "type": "link"
+      },
+      {
+        "title": "爬虫工具库",
+        "url": "https://spidertools.cn/#/",
+        "type": "link"
+      },
+      {
+        "title": "IP查询",
+        "url": "https://www.xbgjw.com/ipinfo",
+        "type": "link"
+      },
+      {
+        "title": "CoCalc",
+        "url": "https://cocalc.com/features/sage",
+        "type": "link"
+      },
+      {
+        "title": "青少年CTF工具箱",
+        "url": "https://tools.qsnctf.com/",
+        "type": "link"
+      },
+      {
+        "title": "Spring Initializr",
+        "url": "https://start.spring.io/",
+        "type": "link"
+      },
+      {
+        "title": "B站解析",
+        "url": "https://www.hellotik.app/zh/bilibili",
+        "type": "link"
+      },
+      {
+        "title": "反弹Shell生成",
+        "url": "https://www.ddosi.org/shell/",
+        "type": "link"
+      },
+      {
+        "title": "ExplainShell",
+        "url": "https://explainshell.com/",
+        "type": "link"
+      },
+      {
+        "title": "Crontab.guru",
+        "url": "https://crontab.guru/",
+        "type": "link"
+      },
+      {
+        "title": "Regex101",
+        "url": "https://regex101.com/",
+        "type": "link"
+      },
+      {
+        "title": "JSFiddle",
+        "url": "https://jsfiddle.net/",
+        "type": "link"
+      }
+    ]
+  },
+  {
+    "name": "💻 算法/编程竞赛",
+    "type": "folder",
+    "items": [
+      {
+        "title": "DashOJ",
+        "url": "https://dashoj.com/",
+        "type": "link"
+      },
+      {
+        "title": "洛谷",
+        "url": "https://www.luogu.com.cn/",
+        "type": "link"
+      },
+      {
+        "title": "牛客网",
+        "url": "https://ac.nowcoder.com/",
+        "type": "link"
+      },
+      {
+        "title": "OI Wiki",
+        "url": "https://oi-wiki.org/",
+        "type": "link"
+      },
+      {
+        "title": "AcWing",
+        "url": "https://www.acwing.com/problem/",
+        "type": "link"
+      },
+      {
+        "title": "Codeforces",
+        "url": "https://codeforces.com/",
+        "type": "link"
+      },
+      {
+        "title": "LeetCode",
+        "url": "https://leetcode.cn/",
+        "type": "link"
+      },
+      {
+        "title": "AtCoder",
+        "url": "https://atcoder.jp/",
+        "type": "link"
+      }
+    ]
+  },
+  {
+    "name": "🌐 空间测绘/资产搜索",
+    "type": "folder",
+    "items": [
+      {
+        "title": "FOFA",
+        "url": "https://fofa.info/",
+        "type": "link"
+      },
+      {
+        "title": "鹰图Hunter",
+        "url": "https://hunter.qianxin.com/",
+        "type": "link"
+      },
+      {
+        "title": "360 Quake",
+        "url": "https://quake.360.net/",
+        "type": "link"
+      },
+      {
+        "title": "零零信安",
+        "url": "https://0.zone/",
+        "type": "link"
+      },
+      {
+        "title": "Firefly",
+        "url": "https://firefly-src.geekyoung.com/",
+        "type": "link"
+      },
+      {
+        "title": "Shodan",
+        "url": "https://www.shodan.io/",
+        "type": "link"
+      },
+      {
+        "title": "钟馗之眼",
+        "url": "https://www.zoomeye.org/",
+        "type": "link"
+      },
+      {
+        "title": "Censys",
+        "url": "https://search.censys.io/",
+        "type": "link"
+      },
+      {
+        "title": "BinaryEdge",
+        "url": "https://app.binaryedge.io/",
+        "type": "link"
+      }
+    ]
+  },
+  {
+    "name": "🏢 企业资产查询",
+    "type": "folder",
+    "items": [
+      {
+        "title": "天眼查",
+        "url": "https://www.tianyancha.com/",
+        "type": "link"
+      },
+      {
+        "title": "爱企查",
+        "url": "https://aiqicha.baidu.com/",
+        "type": "link"
+      },
+      {
+        "title": "风鸟查",
+        "url": "https://www.riskbird.com/",
+        "type": "link"
+      },
+      {
+        "title": "企查查",
+        "url": "https://www.qcc.com/",
+        "type": "link"
+      },
+      {
+        "title": "小蓝本",
+        "url": "https://www.xiaolanben.com/",
+        "type": "link"
+      },
+      {
+        "title": "七麦数据",
+        "url": "https://www.qimai.cn/",
+        "type": "link"
+      },
+      {
+        "title": "商机保",
+        "url": "https://shangjibao.baidu.com/",
+        "type": "link"
+      },
+      {
+        "title": "ICP备案",
+        "url": "https://beian.miit.gov.cn/",
+        "type": "link"
+      }
+    ]
+  },
+  {
+    "name": "📡 信息收集",
+    "type": "folder",
+    "items": [
+      {
+        "title": "ICP备案官方",
+        "url": "https://beian.miit.gov.cn/#/Integrated/index",
+        "type": "link"
+      },
+      {
+        "title": "ICP备案查询",
+        "url": "https://www.beianx.cn/search",
+        "type": "link"
+      },
+      {
+        "title": "Whois查询",
+        "url": "https://whois.chinaz.com/",
+        "type": "link"
+      },
+      {
+        "title": "证书查询crt.sh",
+        "url": "https://crt.sh/",
+        "type": "link"
+      },
+      {
+        "title": "Netcraft DNS",
+        "url": "https://searchdns.netcraft.com/",
+        "type": "link"
+      },
+      {
+        "title": "IP138",
+        "url": "https://www.ip138.com/",
+        "type": "link"
+      },
+      {
+        "title": "全球Ping",
+        "url": "https://nodecook.com/zh/ping",
+        "type": "link"
+      },
+      {
+        "title": "草料二维码",
+        "url": "https://cli.im/",
+        "type": "link"
+      },
+      {
+        "title": "DNSDumpster",
+        "url": "https://dnsdumpster.com/",
+        "type": "link"
+      },
+      {
+        "title": "DNSGrep",
+        "url": "https://www.dnsgrep.cn/ip",
+        "type": "link"
+      }
+    ]
+  },
+  {
+    "name": "🔍 指纹识别",
+    "type": "folder",
+    "items": [
+      {
+        "title": "云悉指纹",
+        "url": "https://www.yunsee.cn/",
+        "type": "link"
+      },
+      {
+        "title": "360指纹",
+        "url": "https://fp.shuziguanxing.com/",
+        "type": "link"
+      },
+      {
+        "title": "EHole",
+        "url": "https://github.com/EdgeSecurityTeam/EHole",
+        "type": "link"
+      },
+      {
+        "title": "Finger",
+        "url": "https://github.com/EASY233/Finger",
+        "type": "link"
+      },
+      {
+        "title": "Glass",
+        "url": "https://github.com/s7ckTeam/Glass",
+        "type": "link"
+      },
+      {
+        "title": "Wappalyzer",
+        "url": "https://www.wappalyzer.com/",
+        "type": "link"
+      },
+      {
+        "title": "WhatWeb",
+        "url": "https://github.com/urbanadventurer/WhatWeb",
+        "type": "link"
+      }
+    ]
+  },
+  {
+    "name": "🛡️ 威胁情报",
+    "type": "folder",
+    "items": [
+      {
+        "title": "微步在线",
+        "url": "https://x.threatbook.com/",
+        "type": "link"
+      },
+      {
+        "title": "奇安信TI",
+        "url": "https://ti.qianxin.com/",
+        "type": "link"
+      },
+      {
+        "title": "360 TI",
+        "url": "https://ti.360.net/",
+        "type": "link"
+      },
+      {
+        "title": "安恒TI",
+        "url": "https://ti.dbappsecurity.com.cn/",
+        "type": "link"
+      },
+      {
+        "title": "VirusTotal",
+        "url": "https://www.virustotal.com/",
+        "type": "link"
+      },
+      {
+        "title": "IBM X-Force",
+        "url": "https://exchange.xforce.ibmcloud.com/",
+        "type": "link"
+      },
+      {
+        "title": "AlienVault OTX",
+        "url": "https://otx.alienvault.com/",
+        "type": "link"
+      }
+    ]
+  },
+  {
+    "name": "🐛 漏洞库/POC",
+    "type": "folder",
+    "items": [
+      {
+        "title": "Saury POC导航",
+        "url": "https://www.saury.net/poc-navigation",
+        "type": "link"
+      },
+      {
+        "title": "阿里云AVD",
+        "url": "https://avd.aliyun.com/nvd/list",
+        "type": "link"
+      },
+      {
+        "title": "Exploit-DB",
+        "url": "https://www.exploit-db.com/",
+        "type": "link"
+      },
+      {
+        "title": "CNVD",
+        "url": "https://www.cnvd.org.cn/",
+        "type": "link"
+      },
+      {
+        "title": "CNNVD",
+        "url": "https://www.cnnvd.org.cn/",
+        "type": "link"
+      },
+      {
+        "title": "NVD",
+        "url": "https://nvd.nist.gov/",
+        "type": "link"
+      },
+      {
+        "title": "VulDB",
+        "url": "https://vuldb.com/",
+        "type": "link"
+      },
+      {
+        "title": "Seebug",
+        "url": "https://seebug.org/",
+        "type": "link"
+      }
+    ]
+  },
+  {
+    "name": "📚 知识库/博客",
+    "type": "folder",
+    "items": [
+      {
+        "title": "逆向知识库",
+        "url": "https://www.yuque.com/yuqueyonghuoxfjn2/gts1bb",
+        "type": "link"
+      },
+      {
+        "title": "LAMENTXU",
+        "url": "https://www.cnblogs.com/LAMENTXU",
+        "type": "link"
+      },
+      {
+        "title": "包师傅",
+        "url": "https://baozongwi.xyz/",
+        "type": "link"
+      },
+      {
+        "title": "Infernity",
+        "url": "https://infernity.top/",
+        "type": "link"
+      },
+      {
+        "title": "我爱破解",
+        "url": "https://www.52pojie.cn/",
+        "type": "link"
+      },
+      {
+        "title": "GodJian",
+        "url": "https://www.cnblogs.com/godjian",
+        "type": "link"
+      },
+      {
+        "title": "天融信Wiki",
+        "url": "https://wiki.ckcsec.cn/",
+        "type": "link"
+      },
+      {
+        "title": "归档站",
+        "url": "http://47.111.94.227:8090/archives/",
+        "type": "link"
+      },
+      {
+        "title": "Shinnylbz",
+        "url": "https://www.cnblogs.com/shinnylbz",
+        "type": "link"
+      },
+      {
+        "title": "曾哥",
+        "url": "https://blog.zgsec.cn/",
+        "type": "link"
+      },
+      {
+        "title": "菜鸟助手",
+        "url": "https://www.runoob.com/linux/linux-command-manual.html",
+        "type": "link"
+      },
+      {
+        "title": "App漏洞挖掘",
+        "url": "https://mobile.sqlsec.com/3/1/",
+        "type": "link"
+      },
+      {
+        "title": "96Wiki",
+        "url": "https://wiki.96.mk/",
+        "type": "link"
+      },
+      {
+        "title": "群友博客",
+        "url": "https://wanth3f1ag.top/",
+        "type": "link"
+      },
+      {
+        "title": "红队攻防",
+        "url": "https://www.yuque.com/webanquanxiaobai/gqgdvn",
+        "type": "link"
+      },
+      {
+        "title": "SRC知识库",
+        "url": "https://www.yuque.com/webanquanxiaobai/wgwrf3",
+        "type": "link"
+      },
+      {
+        "title": "SRC漏洞挖掘",
+        "url": "https://www.yuque.com/webanquanxiaobai/ysy4s5",
+        "type": "link"
+      },
+      {
+        "title": "漏洞知识库",
+        "url": "https://www.yuque.com/webanquanxiaobai/pskau5",
+        "type": "link"
+      },
+      {
+        "title": "二进制知识库",
+        "url": "https://www.yuque.com/cyberangel",
+        "type": "link"
+      },
+      {
+        "title": "SRC实战课程",
+        "url": "https://www.yuque.com/webanquanxiaobai/qmcnf6",
+        "type": "link"
+      },
+      {
+        "title": "Infernity语雀",
+        "url": "https://www.yuque.com/infernity/",
+        "type": "link"
+      },
+      {
+        "title": "霍雅",
+        "url": "https://www.huoya.work/bk/",
+        "type": "link"
+      },
+      {
+        "title": "子豪",
+        "url": "https://zhihao.org.cn/",
+        "type": "link"
+      },
+      {
+        "title": "Alexander17",
+        "url": "https://www.cnblogs.com/alexander17",
+        "type": "link"
+      },
+      {
+        "title": "Phith0n",
+        "url": "https://www.leavesongs.com/",
+        "type": "link"
+      },
+      {
+        "title": "PwnWiki",
+        "url": "https://www.pwnwiki.org/",
+        "type": "link"
+      },
+      {
+        "title": "先知社区",
+        "url": "https://xz.aliyun.com/",
+        "type": "link"
+      }
+    ]
+  },
+  {
+    "name": "💰 SRC漏洞平台",
+    "type": "folder",
+    "items": [
+      {
+        "name": "第三方平台",
+        "type": "folder",
+        "items": [
+          {
+            "title": "补天",
+            "url": "https://www.butian.net/",
+            "type": "link"
+          },
+          {
+            "title": "漏洞盒子",
+            "url": "https://www.vulbox.com/",
+            "type": "link"
+          },
+          {
+            "title": "春秋云测",
+            "url": "https://www.ichunqiu.com/cqyc",
+            "type": "link"
+          },
+          {
+            "title": "雷神众测",
+            "url": "https://www.bountyteam.com/",
+            "type": "link"
+          },
+          {
+            "title": "EDUSRC",
+            "url": "https://src.sjtu.edu.cn/",
+            "type": "link"
+          },
+          {
+            "title": "HackerOne",
+            "url": "https://www.hackerone.com/",
+            "type": "link"
+          },
+          {
+            "title": "Bugcrowd",
+            "url": "https://www.bugcrowd.com/",
+            "type": "link"
+          },
+          {
+            "title": "OpenBugBounty",
+            "url": "https://www.openbugbounty.org/",
+            "type": "link"
+          },
+          {
+            "title": "Intigriti",
+            "url": "https://www.intigriti.com/",
+            "type": "link"
+          }
+        ]
+      },
+      {
+        "name": "国内企业SRC",
+        "type": "folder",
+        "items": [
+          {
+            "title": "阿里SRC",
+            "url": "https://security.alibaba.com/",
+            "type": "link"
+          },
+          {
+            "title": "蚂蚁集团SRC",
+            "url": "https://security.alipay.com/",
+            "type": "link"
+          },
+          {
+            "title": "阿里本地生活SRC",
+            "url": "https://asrc.alibaba.com/",
+            "type": "link"
+          },
+          {
+            "title": "京东",
+            "url": "https://security.jd.com/",
+            "type": "link"
+          },
+          {
+            "title": "腾讯SRC",
+            "url": "https://security.tencent.com/",
+            "type": "link"
+          },
+          {
+            "title": "美团",
+            "url": "https://security.meituan.com/",
+            "type": "link"
+          },
+          {
+            "title": "百度SRC",
+            "url": "https://bsrc.baidu.com/",
+            "type": "link"
+          },
+          {
+            "title": "字节跳动",
+            "url": "https://security.bytedance.com/",
+            "type": "link"
+          },
+          {
+            "title": "携程",
+            "url": "https://sec.ctrip.com/",
+            "type": "link"
+          },
+          {
+            "title": "滴滴SRC",
+            "url": "http://sec.didichuxing.com/",
+            "type": "link"
+          },
+          {
+            "title": "货拉拉",
+            "url": "https://llsrc.huolala.cn/",
+            "type": "link"
+          },
+          {
+            "title": "小米",
+            "url": "https://sec.xiaomi.com/",
+            "type": "link"
+          },
+          {
+            "title": "银联",
+            "url": "https://security.unionpay.com/",
+            "type": "link"
+          },
+          {
+            "title": "猎聘SRC",
+            "url": "https://security.liepin.com/",
+            "type": "link"
+          },
+          {
+            "title": "360SRC",
+            "url": "https://security.360.cn/",
+            "type": "link"
+          },
+          {
+            "title": "58SRC",
+            "url": "https://security.58.com/",
+            "type": "link"
+          },
+          {
+            "title": "天融信",
+            "url": "https://src.topsec.com.cn/",
+            "type": "link"
+          },
+          {
+            "title": "统信",
+            "url": "https://src.uniontech.com/",
+            "type": "link"
+          },
+          {
+            "title": "多点",
+            "url": "https://src.dmall.com/",
+            "type": "link"
+          },
+          {
+            "title": "蔚来",
+            "url": "https://niosrc.bugbank.cn/",
+            "type": "link"
+          },
+          {
+            "title": "贝锐",
+            "url": "https://security.oray.com/",
+            "type": "link"
+          },
+          {
+            "title": "旷视",
+            "url": "https://megvii.huoxian.cn/",
+            "type": "link"
+          },
+          {
+            "title": "哈啰出行",
+            "url": "https://src.hellobike.com/",
+            "type": "link"
+          },
+          {
+            "title": "TCL",
+            "url": "https://src.tcl.com/zh/index",
+            "type": "link"
+          },
+          {
+            "title": "Soul",
+            "url": "https://security.soulapp.cn/",
+            "type": "link"
+          },
+          {
+            "title": "Keep",
+            "url": "https://keep.huoxian.cn/",
+            "type": "link"
+          },
+          {
+            "title": "理想汽车",
+            "url": "https://security.lixiang.com/",
+            "type": "link"
+          },
+          {
+            "title": "麦当劳中国",
+            "url": "https://security.mcd.cn/",
+            "type": "link"
+          },
+          {
+            "title": "安恒",
+            "url": "https://security.dbappsecurity.com.cn/",
+            "type": "link"
+          },
+          {
+            "title": "东方航空",
+            "url": "https://src.ceair.com/",
+            "type": "link"
+          },
+          {
+            "title": "迅雷",
+            "url": "https://security.xunlei.com/",
+            "type": "link"
+          },
+          {
+            "title": "得物",
+            "url": "https://security.dewu.com/",
+            "type": "link"
+          },
+          {
+            "title": "荣耀SRC",
+            "url": "https://security.hihonor.com/",
+            "type": "link"
+          },
+          {
+            "title": "看云",
+            "url": "https://security.kanyun.com/",
+            "type": "link"
+          },
+          {
+            "title": "贝壳",
+            "url": "https://security.ke.com/",
+            "type": "link"
+          },
+          {
+            "title": "哔哩哔哩",
+            "url": "https://security.bilibili.com/",
+            "type": "link"
+          },
+          {
+            "title": "BOSS直聘",
+            "url": "https://src.zhipin.com/",
+            "type": "link"
+          },
+          {
+            "title": "贝宝金融",
+            "url": "https://btcsrc.vulbox.com/",
+            "type": "link"
+          },
+          {
+            "title": "北森云",
+            "url": "https://beisen.butian.net/",
+            "type": "link"
+          },
+          {
+            "title": "菜鸟",
+            "url": "https://sec.cainiao.com/",
+            "type": "link"
+          },
+          {
+            "title": "宜信",
+            "url": "https://security.creditease.cn/",
+            "type": "link"
+          },
+          {
+            "title": "度小满",
+            "url": "https://security.duxiaoman.com/",
+            "type": "link"
+          },
+          {
+            "title": "嘀嗒出行",
+            "url": "https://dida.butian.net/",
+            "type": "link"
+          },
+          {
+            "title": "丁香园",
+            "url": "https://dxysrc.vulbox.com/",
+            "type": "link"
+          },
+          {
+            "title": "斗鱼SRC",
+            "url": "https://security.douyu.com/",
+            "type": "link"
+          },
+          {
+            "title": "大疆",
+            "url": "https://security.dji.com/",
+            "type": "link"
+          },
+          {
+            "title": "敦煌网",
+            "url": "http://dhsrc.dhgate.com/",
+            "type": "link"
+          },
+          {
+            "title": "魅族SRC",
+            "url": "https://sec.meizu.com/",
+            "type": "link"
+          },
+          {
+            "title": "东方财富",
+            "url": "http://security.eastmoney.com/",
+            "type": "link"
+          },
+          {
+            "title": "法大大",
+            "url": "https://sec.fadada.com/",
+            "type": "link"
+          },
+          {
+            "title": "焦点科技",
+            "url": "https://security.focuschina.com/",
+            "type": "link"
+          },
+          {
+            "title": "富友SRC",
+            "url": "https://fsrc.fuiou.com/",
+            "type": "link"
+          },
+          {
+            "title": "瓜子",
+            "url": "https://security.guazi.com/",
+            "type": "link"
+          },
+          {
+            "title": "华住",
+            "url": "https://sec.huazhu.com/",
+            "type": "link"
+          },
+          {
+            "title": "海康威视",
+            "url": "https://www.hikvision.com/cn/support/CybersecurityCenter/",
+            "type": "link"
+          },
+          {
+            "title": "恒昌",
+            "url": "http://src.credithc.com/",
+            "type": "link"
+          },
+          {
+            "title": "爱奇艺",
+            "url": "https://security.iqiyi.com/",
+            "type": "link"
+          },
+          {
+            "title": "合合信息",
+            "url": "https://security.intsig.com/",
+            "type": "link"
+          },
+          {
+            "title": "平安SRC",
+            "url": "https://isrc.pingan.com/",
+            "type": "link"
+          },
+          {
+            "title": "讯飞",
+            "url": "https://security.iflytek.com/",
+            "type": "link"
+          },
+          {
+            "title": "竞技世界",
+            "url": "https://security.jj.cn/",
+            "type": "link"
+          },
+          {
+            "title": "酷狗",
+            "url": "https://security.kugou.com/",
+            "type": "link"
+          },
+          {
+            "title": "快看漫画",
+            "url": "https://security.kuaikanmanhua.com/",
+            "type": "link"
+          },
+          {
+            "title": "快手SRC",
+            "url": "https://security.kuaishou.com/",
+            "type": "link"
+          },
+          {
+            "title": "金山云",
+            "url": "https://kysrc.vulbox.com/",
+            "type": "link"
+          },
+          {
+            "title": "同程旅行",
+            "url": "https://sec.ly.com/",
+            "type": "link"
+          },
+          {
+            "title": "乐信集团",
+            "url": "https://lxsrc.vulbox.com/",
+            "type": "link"
+          },
+          {
+            "title": "联想",
+            "url": "https://lsrc.vulbox.com/",
+            "type": "link"
+          },
+          {
+            "title": "蘑菇街",
+            "url": "https://security.mogu.com/",
+            "type": "link"
+          },
+          {
+            "title": "陌陌",
+            "url": "https://security.immomo.com/",
+            "type": "link"
+          },
+          {
+            "title": "马蜂窝",
+            "url": "https://security.mafengwo.cn/",
+            "type": "link"
+          },
+          {
+            "title": "网易",
+            "url": "https://aq.163.com/",
+            "type": "link"
+          },
+          {
+            "title": "你我贷",
+            "url": "https://www.niwodai.com/sec/",
+            "type": "link"
+          },
+          {
+            "title": "一起教育",
+            "url": "https://security.17zuoye.com/",
+            "type": "link"
+          },
+          {
+            "title": "好未来",
+            "url": "https://src.100tal.com/",
+            "type": "link"
+          },
+          {
+            "title": "OPPO",
+            "url": "https://security.oppo.com/cn/",
+            "type": "link"
+          },
+          {
+            "title": "华为PSIRT",
+            "url": "https://bugbounty.huawei.com/",
+            "type": "link"
+          },
+          {
+            "title": "完美世界",
+            "url": "http://security.wanmei.com/",
+            "type": "link"
+          },
+          {
+            "title": "人民教育出版社",
+            "url": "https://pep.butian.net/",
+            "type": "link"
+          },
+          {
+            "title": "奇安信",
+            "url": "https://qianxin.butian.net/",
+            "type": "link"
+          },
+          {
+            "title": "轻松筹",
+            "url": "https://qssrc.vulbox.com/",
+            "type": "link"
+          },
+          {
+            "title": "千米网",
+            "url": "http://security.qianmi.com/",
+            "type": "link"
+          },
+          {
+            "title": "融360",
+            "url": "https://security.rong360.com/",
+            "type": "link"
+          },
+          {
+            "title": "苏宁",
+            "url": "https://security.suning.com/",
+            "type": "link"
+          },
+          {
+            "title": "安全狗",
+            "url": "http://security.safedog.cn/",
+            "type": "link"
+          },
+          {
+            "title": "水滴",
+            "url": "https://security.shuidihuzhu.com/",
+            "type": "link"
+          },
+          {
+            "title": "顺丰SRC",
+            "url": "https://sfsrc.sf-express.com/",
+            "type": "link"
+          },
+          {
+            "title": "深信服",
+            "url": "https://security.sangfor.com.cn/",
+            "type": "link"
+          },
+          {
+            "title": "上上签",
+            "url": "https://src.bestsign.cn/",
+            "type": "link"
+          },
+          {
+            "title": "同盾",
+            "url": "https://tdsrc.vulbox.com/",
+            "type": "link"
+          },
+          {
+            "title": "T3出行",
+            "url": "https://security.t3go.cn/",
+            "type": "link"
+          },
+          {
+            "title": "同程数科",
+            "url": "https://securitytcjf.com/",
+            "type": "link"
+          },
+          {
+            "title": "途虎",
+            "url": "https://security.tuhu.cn/",
+            "type": "link"
+          },
+          {
+            "title": "途牛",
+            "url": "http://sec.tuniu.com/",
+            "type": "link"
+          },
+          {
+            "title": "UCloud",
+            "url": "https://src.ucloud.cn/",
+            "type": "link"
+          },
+          {
+            "title": "VIPKID",
+            "url": "https://security.vipkid.com.cn/",
+            "type": "link"
+          },
+          {
+            "title": "vivo",
+            "url": "https://security.vivo.com.cn/",
+            "type": "link"
+          },
+          {
+            "title": "唯品会",
+            "url": "https://sec.vip.com/",
+            "type": "link"
+          },
+          {
+            "title": "WiFi万能钥匙",
+            "url": "https://sec.wifi.com/",
+            "type": "link"
+          },
+          {
+            "title": "微众银行",
+            "url": "https://security.webank.com/",
+            "type": "link"
+          },
+          {
+            "title": "泛微",
+            "url": "https://weaversrc.vulbox.com/",
+            "type": "link"
+          },
+          {
+            "title": "挖财",
+            "url": "https://sec.wacai.com/",
+            "type": "link"
+          },
+          {
+            "title": "金山办公WPS",
+            "url": "https://security.wps.cn/",
+            "type": "link"
+          },
+          {
+            "title": "微博",
+            "url": "https://wsrc.weibo.com/",
+            "type": "link"
+          },
+          {
+            "title": "享道出行",
+            "url": "https://src.saicmobility.com/",
+            "type": "link"
+          },
+          {
+            "title": "喜马拉雅",
+            "url": "https://security.ximalaya.com/",
+            "type": "link"
+          },
+          {
+            "title": "小赢科技",
+            "url": "https://security.xiaoying.com/",
+            "type": "link"
+          },
+          {
+            "title": "知识星球",
+            "url": "https://security.zsxq.com/",
+            "type": "link"
+          },
+          {
+            "title": "自如",
+            "url": "https://zrsecurity.ziroom.com/",
+            "type": "link"
+          },
+          {
+            "title": "萤石",
+            "url": "https://ysrc.ys7.com/",
+            "type": "link"
+          },
+          {
+            "title": "有赞",
+            "url": "https://src.youzan.com/",
+            "type": "link"
+          },
+          {
+            "title": "中通",
+            "url": "https://sec.zto.com/",
+            "type": "link"
+          },
+          {
+            "title": "掌门教育",
+            "url": "https://security.zhangmen.com/",
+            "type": "link"
+          },
+          {
+            "title": "智联招聘",
+            "url": "https://src.zhaopin.com/",
+            "type": "link"
+          },
+          {
+            "title": "众安保险",
+            "url": "https://security.zhongan.com/",
+            "type": "link"
+          },
+          {
+            "title": "猪八戒",
+            "url": "https://sec.zbj.com/",
+            "type": "link"
+          }
+        ]
+      },
+      {
+        "name": "国外厂商SRC",
+        "type": "folder",
+        "items": [
+          {
+            "title": "Apple",
+            "url": "https://security.apple.com/bounty/",
+            "type": "link"
+          },
+          {
+            "title": "Facebook(Meta)",
+            "url": "https://www.facebook.com/whitehat",
+            "type": "link"
+          },
+          {
+            "title": "Microsoft",
+            "url": "https://www.microsoft.com/en-us/msrc/bounty",
+            "type": "link"
+          },
+          {
+            "title": "Google",
+            "url": "https://bughunters.google.com/",
+            "type": "link"
+          },
+          {
+            "title": "GitHub",
+            "url": "https://bounty.github.com/",
+            "type": "link"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "🤖 AI工具",
+    "type": "folder",
+    "items": [
+      {
+        "title": "DeepSeek",
+        "url": "https://www.deepseek.com/",
+        "type": "link"
+      },
+      {
+        "title": "豆包",
+        "url": "https://www.doubao.com/chat/",
+        "type": "link"
+      },
+      {
+        "title": "Kimi",
+        "url": "https://www.kimi.com/",
+        "type": "link"
+      },
+      {
+        "title": "无问AI",
+        "url": "https://www.wwlib.cn/",
+        "type": "link"
+      },
+      {
+        "title": "MonkeyCode",
+        "url": "https://monkeycode-ai.com/",
+        "type": "link"
+      }
+    ]
+  },
+  {
+    "name": "AI中转/API",
+    "type": "folder",
+    "items": [
+      {
+        "title": "AICodeMirror",
+        "url": "https://www.aicodemirror.com/",
+        "type": "link"
+      },
+      {
+        "title": "DemonR API",
+        "url": "https://api.demonr.top/",
+        "type": "link"
+      },
+      {
+        "title": "API2D",
+        "url": "https://api2d.com/",
+        "type": "link"
+      },
+      {
+        "title": "OpenRouter",
+        "url": "https://openrouter.ai/",
+        "type": "link"
+      }
+    ]
+  },
+  {
+    "name": "📖 开发资源",
+    "type": "folder",
+    "items": [
+      {
+        "title": "GitHub",
+        "url": "https://github.com/",
+        "type": "link"
+      },
+      {
+        "title": "菜鸟教程",
+        "url": "https://www.runoob.com/",
+        "type": "link"
+      },
+      {
+        "title": "CSDN",
+        "url": "https://blog.csdn.net/nav/web",
+        "type": "link"
+      },
+      {
+        "title": "Stack Overflow",
+        "url": "https://stackoverflow.com/",
+        "type": "link"
+      },
+      {
+        "title": "MDN Web Docs",
+        "url": "https://developer.mozilla.org/",
+        "type": "link"
+      },
+      {
+        "title": "DevDocs",
+        "url": "https://devdocs.io/",
+        "type": "link"
+      }
+    ]
+  },
+  {
+    "name": "🔀 内网穿透",
+    "type": "folder",
+    "items": [
+      {
+        "title": "乐青映射LoCyanFrp",
+        "url": "https://dashboard.locyanfrp.cn/",
+        "type": "link"
+      },
+      {
+        "title": "NATAPP",
+        "url": "https://natapp.cn/",
+        "type": "link"
+      },
+      {
+        "title": "花生壳",
+        "url": "https://hsk.oray.com/",
+        "type": "link"
+      },
+      {
+        "title": "Ngrok",
+        "url": "https://ngrok.com/",
+        "type": "link"
+      },
+      {
+        "title": "FRP",
+        "url": "https://github.com/fatedier/frp",
+        "type": "link"
+      }
+    ]
+  },
+  {
+    "name": "📎 其他工具",
+    "type": "folder",
+    "items": [
+      {
+        "title": "KGM转MP3",
+        "url": "https://convert.freelrc.com/KGM-to-MP3",
+        "type": "link"
+      },
+      {
+        "title": "小智AI",
+        "url": "https://xiaozhi.me/",
+        "type": "link"
+      },
+      {
+        "title": "路由器默认密码",
+        "url": "https://www.router-reset.com/",
+        "type": "link"
+      }
+    ]
+  },
+  {
+    "name": "⭐ 推荐补充资源",
+    "type": "folder",
+    "items": [
+      {
+        "name": "渗透测试/红队",
+        "type": "folder",
+        "items": [
+          {
+            "title": "Burp Suite",
+            "url": "https://portswigger.net/burp",
+            "type": "link"
+          },
+          {
+            "title": "SQLMap",
+            "url": "https://sqlmap.org/",
+            "type": "link"
+          },
+          {
+            "title": "Nmap",
+            "url": "https://nmap.org/",
+            "type": "link"
+          },
+          {
+            "title": "Metasploit",
+            "url": "https://www.metasploit.com/",
+            "type": "link"
+          },
+          {
+            "title": "Goby",
+            "url": "https://gobysec.net/",
+            "type": "link"
+          }
+        ]
+      },
+      {
+        "name": "代码审计",
+        "type": "folder",
+        "items": [
+          {
+            "title": "Seay源代码审计",
+            "url": "https://github.com/f1tz/cnseay",
+            "type": "link"
+          },
+          {
+            "title": "CodeQL",
+            "url": "https://codeql.github.com/",
+            "type": "link"
+          }
+        ]
+      },
+      {
+        "name": "移动安全",
+        "type": "folder",
+        "items": [
+          {
+            "title": "Frida",
+            "url": "https://frida.re/",
+            "type": "link"
+          },
+          {
+            "title": "JADX",
+            "url": "https://github.com/skylot/jadx",
+            "type": "link"
+          },
+          {
+            "title": "Apktool",
+            "url": "https://ibotpeaches.github.io/Apktool/",
+            "type": "link"
+          }
+        ]
+      },
+      {
+        "name": "云安全",
+        "type": "folder",
+        "items": [
+          {
+            "title": "阿里云安全",
+            "url": "https://www.aliyun.com/product/security",
+            "type": "link"
+          },
+          {
+            "title": "腾讯云安全",
+            "url": "https://cloud.tencent.com/product/ssm",
+            "type": "link"
+          },
+          {
+            "title": "AWS Security",
+            "url": "https://aws.amazon.com/security/",
+            "type": "link"
+          }
+        ]
+      }
+    ]
+  }
+];
+
+        let activeCategory = null;
+        let activeSubCategory = null;
+
+        const categoryIcons = {
+            '🎯 CTF平台': '🎯',
+            '🔧 CTF在线工具': '🔧',
+            '🛠️ 综合在线工具': '🛠️',
+            '💻 算法/编程竞赛': '💻',
+            '🌐 空间测绘/资产搜索': '🌐',
+            '🏢 企业资产查询': '🏢',
+            '📡 信息收集': '📡',
+            '🔍 指纹识别': '🔍',
+            '🛡️ 威胁情报': '🛡️',
+            '🐛 漏洞库/POC': '🐛',
+            '📚 知识库/博客': '📚',
+            '💰 SRC漏洞平台': '💰',
+            '🤖 AI工具': '🤖',
+            'AI中转/API': '⚡',
+            '📖 开发资源': '📖',
+            '🔀 内网穿透': '🔀',
+            '📎 其他工具': '📎',
+            '⭐ 推荐补充资源': '⭐',
+        };
+
+        function getIcon(name) {
+            return categoryIcons[name] || '📁';
+        }
+
+        function countItems(items) {
+            let folders = 0, links = 0;
+            for (const item of items) {
+                if (item.type === 'folder') {
+                    folders++;
+                    const [f, l] = countItems(item.items);
+                    folders += f;
+                    links += l;
+                } else {
+                    links++;
+                }
+            }
+            return [folders, links];
+        }
+
+        const [totalFolders, totalLinks] = countItems(bookmarkData);
+        document.getElementById('folderCount').textContent = totalFolders;
+        document.getElementById('linkCount').textContent = totalLinks;
+        document.getElementById('footerStats').textContent = `共 ${totalFolders} 个分类 · ${totalLinks} 个资源`;
+
+        function countLinks(items) {
+            let count = 0;
+            for (const item of items) {
+                if (item.type === 'folder') {
+                    count += countLinks(item.items);
+                } else {
+                    count++;
+                }
+            }
+            return count;
+        }
+
+        function renderSidebar() {
+            const nav = document.getElementById('sidebarNav');
+            nav.innerHTML = '';
+
+            const allBtn = document.createElement('button');
+            allBtn.className = 'nav-item active';
+            allBtn.innerHTML = `<span class="nav-icon">📚</span><span class="nav-text">全部资源</span><span class="nav-count">${totalLinks}</span>`;
+            allBtn.onclick = () => showAll();
+            nav.appendChild(allBtn);
+
+            for (const cat of bookmarkData) {
+                if (cat.type !== 'folder') continue;
+                const linkCount = countLinks(cat.items);
+                const btn = document.createElement('button');
+                btn.className = 'nav-item';
+                btn.dataset.name = cat.name;
+                btn.innerHTML = `<span class="nav-icon">${getIcon(cat.name)}</span><span class="nav-text">${escapeHtml(cat.name)}</span><span class="nav-count">${linkCount}</span>`;
+                btn.onclick = () => showCategory(cat, btn);
+                nav.appendChild(btn);
+            }
+        }
+
+        function showAll() {
+            activeCategory = null;
+            activeSubCategory = null;
+            setActiveNav(null);
+
+            document.getElementById('mainTitle').innerHTML = '<span class="main-title-icon">📚</span>全部资源';
+
+            const container = document.getElementById('mainContent');
+            container.innerHTML = '';
+
+            for (const cat of bookmarkData) {
+                if (cat.type !== 'folder') continue;
+
+                const section = document.createElement('div');
+                section.style.marginBottom = '32px';
+
+                const title = document.createElement('div');
+                title.style.cssText = 'font-size:1.05rem;font-weight:600;color:var(--text-primary);margin-bottom:14px;display:flex;align-items:center;gap:8px;cursor:pointer;';
+                title.innerHTML = `<span>${getIcon(cat.name)}</span><span>${escapeHtml(cat.name)}</span><span style="font-size:0.75rem;color:var(--text-muted);font-weight:400;">(${countLinks(cat.items)})</span>`;
+                title.onclick = () => {
+                    const btn = document.querySelector(`[data-name="${escapeHtml(cat.name)}"]`);
+                    if (btn) btn.click();
+                };
+                section.appendChild(title);
+
+                const grid = document.createElement('div');
+                grid.className = 'links-grid animate-in';
+
+                const allLinks = collectLinks(cat.items);
+                for (const link of allLinks.slice(0, 12)) {
+                    grid.appendChild(createLinkCard(link));
+                }
+
+                if (allLinks.length > 12) {
+                    const more = document.createElement('div');
+                    more.style.cssText = 'grid-column:1/-1;text-align:center;padding:8px;color:var(--text-muted);font-size:0.85rem;cursor:pointer;';
+                    more.innerHTML = `+ 还有 ${allLinks.length - 12} 个资源，点击查看全部 →`;
+                    more.onclick = () => {
+                        const btn = document.querySelector(`[data-name="${escapeHtml(cat.name)}"]`);
+                        if (btn) btn.click();
+                    };
+                    grid.appendChild(more);
+                }
+
+                section.appendChild(grid);
+                container.appendChild(section);
+            }
+
+            hideSearch();
+        }
+
+        function showCategory(cat, btnElement) {
+            activeCategory = cat;
+            activeSubCategory = null;
+            setActiveNav(btnElement);
+
+            document.getElementById('mainTitle').innerHTML = `<span class="main-title-icon">${getIcon(cat.name)}</span>${escapeHtml(cat.name)}`;
+
+            const container = document.getElementById('mainContent');
+            container.innerHTML = '';
+
+            const subFolders = cat.items.filter(i => i.type === 'folder');
+            const directLinks = cat.items.filter(i => i.type === 'link');
+
+            if (subFolders.length > 0) {
+                const tagsWrap = document.createElement('div');
+                tagsWrap.className = 'sub-tags animate-in';
+
+                const allTag = document.createElement('span');
+                allTag.className = 'sub-tag active';
+                allTag.textContent = '全部';
+                allTag.onclick = () => showSubCategory(null, subFolders, directLinks, allTag);
+                tagsWrap.appendChild(allTag);
+
+                for (const sub of subFolders) {
+                    const tag = document.createElement('span');
+                    tag.className = 'sub-tag';
+                    tag.textContent = sub.name;
+                    tag.onclick = () => showSubCategory(sub, subFolders, directLinks, tag);
+                    tagsWrap.appendChild(tag);
+                }
+
+                container.appendChild(tagsWrap);
+            }
+
+            const grid = document.createElement('div');
+            grid.className = 'links-grid animate-in';
+            grid.id = 'categoryGrid';
+
+            const allLinks = collectLinks(cat.items);
+            for (const link of allLinks) {
+                grid.appendChild(createLinkCard(link));
+            }
+
+            container.appendChild(grid);
+            hideSearch();
+        }
+
+        function showSubCategory(sub, allSubs, directLinks, tagElement) {
+            activeSubCategory = sub;
+
+            const tags = tagElement.parentElement.querySelectorAll('.sub-tag');
+            tags.forEach(t => t.classList.remove('active'));
+            tagElement.classList.add('active');
+
+            const grid = document.getElementById('categoryGrid');
+            grid.innerHTML = '';
+
+            let links = [];
+            if (sub) {
+                links = collectLinks(sub.items);
+            } else {
+                links = collectLinks([...directLinks, ...allSubs]);
+            }
+
+            for (const link of links) {
+                grid.appendChild(createLinkCard(link));
+            }
+        }
+
+        function collectLinks(items) {
+            const links = [];
+            for (const item of items) {
+                if (item.type === 'folder') {
+                    links.push(...collectLinks(item.items));
+                } else {
+                    links.push(item);
+                }
+            }
+            return links;
+        }
+
+        function createLinkCard(link) {
+            const card = document.createElement('a');
+            card.className = 'link-card';
+            card.href = link.url;
+            card.target = '_blank';
+            card.rel = 'noopener noreferrer';
+
+            const domain = getDomain(link.url);
+            const iconUrl = `https://www.google.com/s2/favicons?domain=${domain}&sz=64`;
+
+            card.innerHTML = `
+                <div class="link-favicon">
+                    <img src="${iconUrl}" alt="" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=${encodeURIComponent(domain.charAt(0).toUpperCase())}&background=ef4444&color=fff&size=64'">
+                </div>
+                <div class="link-info">
+                    <div class="link-title">${escapeHtml(link.title)}</div>
+                    <div class="link-url">${domain}</div>
+                </div>
+                <div class="link-arrow">→</div>
+            `;
+            return card;
+        }
+
+        function setActiveNav(activeBtn) {
+            const items = document.querySelectorAll('.nav-item');
+            items.forEach(item => item.classList.remove('active'));
+            if (activeBtn) activeBtn.classList.add('active');
+            else items[0].classList.add('active');
+        }
+
+        function handleSearch(query) {
+            if (!query.trim()) {
+                hideSearch();
+                if (activeCategory) {
+                    const btn = document.querySelector(`[data-name="${activeCategory.name}"]`);
+                    if (btn) showCategory(activeCategory, btn);
+                    else showAll();
+                } else {
+                    showAll();
+                }
+                return;
+            }
+
+            const results = searchItems(bookmarkData, query.toLowerCase());
+            showSearchResults(results, query);
+        }
+
+        function searchItems(items, query) {
+            const results = [];
+            for (const item of items) {
+                if (item.type === 'folder') {
+                    results.push(...searchItems(item.items, query));
+                } else if (item.type === 'link') {
+                    if (item.title.toLowerCase().includes(query) || item.url.toLowerCase().includes(query)) {
+                        results.push(item);
+                    }
+                }
+            }
+            return results;
+        }
+
+        function showSearchResults(results, query) {
+            document.getElementById('mainContent').style.display = 'none';
+            document.querySelector('.main-header').style.display = 'none';
+            const overlay = document.getElementById('searchOverlay');
+            overlay.classList.add('active');
+
+            const grid = document.getElementById('searchGrid');
+
+            if (results.length === 0) {
+                grid.innerHTML = `
+                    <div class="empty-state" style="grid-column:1/-1;">
+                        <div class="empty-state-icon">🔍</div>
+                        <p>未找到包含 "${escapeHtml(query)}" 的资源</p>
+                    </div>
+                `;
+                return;
+            }
+
+            document.querySelector('.search-title').innerHTML = `🔍 搜索结果 <span style="color:var(--text-muted);font-size:0.9rem;font-weight:400;">找到 ${results.length} 个资源</span>`;
+
+            grid.innerHTML = '';
+            for (const link of results) {
+                const card = createLinkCard(link);
+                const titleEl = card.querySelector('.link-title');
+                titleEl.innerHTML = highlightText(link.title, query);
+                grid.appendChild(card);
+            }
+        }
+
+        function hideSearch() {
+            document.getElementById('mainContent').style.display = 'block';
+            document.querySelector('.main-header').style.display = 'flex';
+            document.getElementById('searchOverlay').classList.remove('active');
+        }
+
+        function highlightText(text, query) {
+            const regex = new RegExp(`(${escapeRegExp(query)})`, 'gi');
+            return escapeHtml(text).replace(regex, '<span class="search-highlight">$1</span>');
+        }
+
+        function escapeRegExp(string) {
+            return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function getDomain(url) {
+            try {
+                return new URL(url).hostname;
+            } catch {
+                return url;
+            }
+        }
+
+        renderSidebar();
+        showAll();
+    </script>
+</body>
+</html>
