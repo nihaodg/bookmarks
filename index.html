@@ -2202,6 +2202,11 @@
             return count;
         }
 
+
+        function stripEmoji(str) {
+            return str.replace(/^[^\w\s]+\s*/, '').trim();
+        }
+
         function renderSidebar() {
             const nav = document.getElementById('sidebarNav');
             nav.innerHTML = '';
@@ -2218,7 +2223,7 @@
                 const btn = document.createElement('button');
                 btn.className = 'nav-item';
                 btn.dataset.name = cat.name;
-                btn.innerHTML = `<span class="nav-icon">${getIcon(cat.name)}</span><span class="nav-text">${escapeHtml(cat.name)}</span><span class="nav-count">${linkCount}</span>`;
+                btn.innerHTML = `<span class="nav-icon">${getIcon(cat.name)}</span><span class="nav-text">${escapeHtml(stripEmoji(cat.name))}</span><span class="nav-count">${linkCount}</span>`;
                 btn.onclick = () => showCategory(cat, btn);
                 nav.appendChild(btn);
             }
@@ -2242,7 +2247,7 @@
 
                 const title = document.createElement('div');
                 title.style.cssText = 'font-size:1.05rem;font-weight:600;color:var(--text-primary);margin-bottom:14px;display:flex;align-items:center;gap:8px;cursor:pointer;';
-                title.innerHTML = `<span>${getIcon(cat.name)}</span><span>${escapeHtml(cat.name)}</span><span style="font-size:0.75rem;color:var(--text-muted);font-weight:400;">(${countLinks(cat.items)})</span>`;
+                title.innerHTML = `<span>${getIcon(cat.name)}</span><span>${escapeHtml(stripEmoji(cat.name))}</span><span style="font-size:0.75rem;color:var(--text-muted);font-weight:400;">(${countLinks(cat.items)})</span>`;
                 title.onclick = () => {
                     const btn = document.querySelector(`[data-name="${escapeHtml(cat.name)}"]`);
                     if (btn) btn.click();
@@ -2280,7 +2285,7 @@
             activeSubCategory = null;
             setActiveNav(btnElement);
 
-            document.getElementById('mainTitle').innerHTML = `<span class="main-title-icon">${getIcon(cat.name)}</span>${escapeHtml(cat.name)}`;
+            document.getElementById('mainTitle').innerHTML = `<span class="main-title-icon">${getIcon(cat.name)}</span>${escapeHtml(stripEmoji(cat.name))}`;
 
             const container = document.getElementById('mainContent');
             container.innerHTML = '';
